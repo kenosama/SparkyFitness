@@ -731,6 +731,26 @@ const EnhancedFoodSearch = ({
           hasMore: data.pagination?.hasMore ?? false,
         };
       },
+      internubel: async (term, id, _provider, page) => {
+        const data = await queryClient.fetchQuery(
+          searchFoodsV2Options(
+            'internubel',
+            term,
+            id,
+            undefined,
+            undefined,
+            page
+          )
+        );
+
+        return {
+          items: data.foods.map((food: Food) => ({
+            provider_type: 'internubel' as const,
+            food,
+          })),
+          hasMore: data.pagination?.hasMore ?? false,
+        };
+      },
     }),
     [queryClient, autoScaleOpenFoodFactsImports, foodDisplayLimit]
   );
@@ -923,7 +943,8 @@ const EnhancedFoodSearch = ({
           | 'tandoor'
           | 'yazio'
           | 'norish'
-          | 'swissfood';
+          | 'swissfood'
+          | 'internubel';
         const mapped: ExternalResultWrapper = {
           provider_type: data.source as BarcodeProviderType,
           food: data.food,
@@ -1013,7 +1034,8 @@ const EnhancedFoodSearch = ({
       (food.provider_type === 'fatsecret' ||
         food.provider_type === 'usda' ||
         food.provider_type === 'yazio' ||
-        food.provider_type === 'swissfood') &&
+        food.provider_type === 'swissfood' ||
+        food.provider_type === 'internubel') &&
       food.provider_external_id;
 
     if (needsDetailFetch) {

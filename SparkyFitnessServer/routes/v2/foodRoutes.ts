@@ -32,6 +32,7 @@ import {
 import { mapFatSecretFood } from '../../integrations/fatsecret/fatsecretService.js';
 import { getYazioFoodDetails } from '../../integrations/yazio/yazioService.js';
 import { getSwissFoodDetails } from '../../integrations/swissfood/swissFoodService.js';
+import { getInternubelFoodDetails } from '../../integrations/internubel/internubelService.js';
 import {
   getFatSecretNutrients,
   getMealieFoodDetails,
@@ -413,6 +414,14 @@ const detailHandler: RequestHandler<{
           externalId,
           language,
           credentials.base_url || undefined
+        );
+        break;
+      }
+      case 'internubel': {
+        food = await getInternubelFoodDetails(
+          externalId,
+          credentials.base_url,
+          credentials.app_key
         );
         break;
       }

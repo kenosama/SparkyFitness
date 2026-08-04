@@ -66,6 +66,7 @@ export interface Food {
     | 'usda'
     | 'yazio'
     | 'norish'
+    | 'internubel'
     | 'swissfood';
   provider_verified?: boolean;
   default_variant?: FoodVariant;

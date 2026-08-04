@@ -24,7 +24,7 @@ export const ProviderSpecificFields = ({
   onCopy,
 }: ProviderSpecificFieldsProps) => {
   const { t } = useTranslation();
-  const needsBaseUrl = ['mealie', 'tandoor', 'norish'].includes(
+  const needsBaseUrl = ['mealie', 'tandoor', 'norish', 'internubel'].includes(
     provider.provider_type || ''
   );
   const needsAppId = [
@@ -51,6 +51,7 @@ export const ProviderSpecificFields = ({
     'strava',
     'polar',
     'hevy',
+    'internubel',
   ].includes(provider.provider_type || '');
 
   const getCallbackUrl = () => {

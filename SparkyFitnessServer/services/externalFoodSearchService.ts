@@ -17,6 +17,7 @@ import {
 } from '../integrations/fatsecret/fatsecretService.js';
 import { searchYazioFoods } from '../integrations/yazio/yazioService.js';
 import { searchSwissFoods } from '../integrations/swissfood/swissFoodService.js';
+import { searchInternubelFoods } from '../integrations/internubel/internubelService.js';
 import {
   searchFatSecretFoods,
   getFatSecretNutrients,
@@ -34,6 +35,7 @@ export const VALID_PROVIDER_TYPES = [
   'yazio',
   'norish',
   'swissfood',
+  'internubel',
 ] as const;
 
 export type ProviderType = (typeof VALID_PROVIDER_TYPES)[number];
@@ -432,7 +434,19 @@ export async function searchProviderFoods(
       pagination = result.pagination;
       break;
     }
-  }
 
+    case 'internubel': {
+      const result = await searchInternubelFoods(
+        query,
+        page,
+        pageSize,
+        credentials.base_url,
+        credentials.app_key
+      );
+      foods = result.foods || [];
+      pagination = result.pagination;
+      break;
+    }
+  }
   return { foods, pagination };
 }
