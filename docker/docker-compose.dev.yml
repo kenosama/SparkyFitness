@@ -76,7 +76,7 @@ services:
       SPARKY_FITNESS_SERVER_PORT: 3010
       VITE_BACKEND_HOST: sparkyfitness-server
     ports:
-      - "8080:8080" # Map host port 8080 to vite port 8080
+      - "8088:8080" # Map host port 8080 to vite port 8080
     volumes:
       - ../SparkyFitnessFrontend:/app/SparkyFitnessFrontend:z # mount directory for auto refresh
       - /app/SparkyFitnessFrontend/node_modules # prevent node modules override in container
